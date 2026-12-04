@@ -1,4 +1,5 @@
-import unittest
+import unittest, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from chains import chains
 from greedy import maximiser
 
