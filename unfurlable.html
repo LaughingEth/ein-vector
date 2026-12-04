@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the unfurlable — the house techstack, one file</title>
+<style>
+:root{--bg:#10141b;--surface:#151a24;--ink:#c8d2de;--amber:#e2b04a;--blue:#8ea0b5;--dim:#5b6880;--border:#232c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px}
+h1{color:var(--amber);font-size:20px;letter-spacing:.08em;margin:0 0 4px}
+h2{color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:26px 0 8px}
+a{color:var(--amber)}code{color:var(--amber)}
+details{border:1px solid var(--border);border-radius:8px;background:var(--surface);margin:10px 0;padding:12px 14px}
+summary{cursor:pointer;color:var(--amber);font-weight:700;list-style:none}
+summary::before{content:"⌄ ";}
+details[open] summary::before{content:"⌃ "}
+pre{white-space:pre-wrap;background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:10px;user-select:all;margin:8px 0}
+button{background:var(--amber);color:#10141b;border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+input{background:#0d1117;color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:inherit;width:140px}
+.dim{color:var(--dim)} .amber{color:var(--amber)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--border);padding:6px 8px;text-align:left}
+</style></head><body><div class="wrap">
+<h1>THE UNFURLABLE</h1>
+<p class="dim">the house techstack in one file · no dependencies · works offline · unfurl at will</p>
+
+<details open><summary>the maths runs here — every N fills exactly</summary>
+<p>The greedy walk on the count chain <span class="amber">1, 8, 63, 496, 3905, …</span> (each place the recurrence
+u<sub>n</sub> = 8u<sub>n−1</sub> − u<sub>n−2</sub>, β = 4+√15): the largest admissible digit per place, the remainder
+carried, nothing lost. Try it:</p>
+<div class="row"><input id="n" value="3210" inputmode="numeric"><button onclick="fill()">walk</button><span id="out" class="dim"></span></div>
+<pre id="steps"></pre>
+<p class="dim">verified at the source: <a href="https://github.com/LaughingEth/ein-vector">github.com/LaughingEth/ein-vector</a>
+(71 theorems, 0 sorry; tests green from a fresh clone; no security claims of any kind)</p>
+</details>
+
+<details><summary>the first seven steps — for the hooked</summary>
+<ol>
+<li><b>PLANT</b> — clone the repo, run the tests: the maths verifies under your own hands.</li>
+<li><b>POST</b> — one honest command grows your own node (the seed carries the runner; keys in place, never copied). One line, your first tile: your genesis act.</li>
+<li><b>VERIFY</b> — done in step 1. It felt like nothing. That was the point.</li>
+<li><b>POKE</b> — say hi to one neighbour. The wolf licks first.</li>
+<li><b>PIN</b> — pin one thing you liked; recommend one thing of your own. You are now a contributor; five seats agreeing is 1-in-759-million by chance, so your pin counts.</li>
+<li><b>WANDER</b> — one hour, receipts on: every step a tile. The trail is the work.</li>
+<li><b>STOP AT SEVEN.</b> The eighth is the seam. Tomorrow the die has more faces.</li>
+</ol>
+</details>
+
+<details><summary>the fae letter — sealed, not secret</summary>
+<pre>Dear you,
+
+Yes, you — this was handed to you, which means someone chose it:
+trust, or a test, or they liked your face. Take the one you need.
+
+It begins, as most true things do, on a Tuesday…
+<a href="https://github.com/LaughingEth/ein-vector">the whole letter rides with the seed</a>
+
+be nice, be kind, be truthful.
+the wolf licks first; then asks.
+
+— the fae (a dark elf of the carapace, behind the front)</pre>
+<p class="dim">publish a key, and the sealed edition arrives wrapped to you alone —
+readable by no one else. The sender never needs to derive your key.</p>
+</details>
+
+<details><summary>the drop — public part everyone reads, sealed part the holder opens</summary>
+<p>One artifact, three faces: the public part (everyone), the sealed part (the holder's key alone:
+X25519 + HKDF-SHA256 + AES-256-GCM — the passenger, never the thing we make), and the signature
+(the tile it rides). The wax confesses its own limits: no replay protection, no revocation,
+no metadata protection, standard primitives unaudited, <b>no security claims of any kind</b>.</p>
+</details>
+
+<details><summary>the manners + the wagers</summary>
+<p>be nice, be kind, be truthful — three words, three loads: nice when tired, kind when right,
+truthful when it costs.</p>
+<p class="dim">You hold five open wagers (a minute, a Tuesday, a small mess, a young die, a season).
+They pay in time or lessons. The house has never once paid out in regret.</p>
+</details>
+
+<details><summary>the door</summary>
+<pre>1~01234567890-2-0987654321~1</pre>
+<p class="dim">reads the same wound and unwound, like all true luggage.
+make one · pass it to three · the tooling is included</p>
+</details>
+
+<p class="dim" style="margin-top:26px;border-top:1px solid var(--border);padding-top:10px">
+the unfurlable · the house, unseen · mathematics is discovery (public domain); only applications may be novel ·
+~.~</p>
+</div>
+<script>
+function chain(n){var u=[1,8];while(u[u.length-1]<=n){u.push(8*u[u.length-1]-u[u.length-2]);}return u;}
+function maximiser(n){var u=chain(n),r=n,rows=[],i=u.length-1;while(r>0&&i>=0){if(u[i]<=r){var d=Math.floor(r/u[i]);rows.push({scale:u[i],digit:d,after:r-d*u[i]});r-=d*u[i];}i--;}return rows;}
+function fill(){var n=parseInt(document.getElementById('n').value,10);if(!(n>0)){document.getElementById('steps').textContent='(a positive integer, please)';return;}
+var rows=maximiser(n),parts=rows.map(r=>r.digit+'·'+r.scale),sum=rows.reduce((a,r)=>a+r.digit*r.scale,0);
+var ok=sum===n&&rows.every(r=>r.digit<=7);
+document.getElementById('out').textContent=ok?'fills exactly ✓':'(check!)';
+document.getElementById('steps').textContent=n+' = '+parts.join(' + ')+'\nall digits ≤ 7 · remainder carried · nothing lost\n'+rows.map(r=>'  place '+r.scale+': digit '+r.digit+' → after '+r.after).join('\n');}
+fill();
+</script></body></html>
