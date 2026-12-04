@@ -8,9 +8,10 @@ class Vector(unittest.TestCase):
         res = chains(6)
         u = next(l for l in res if l[1:5] == [1, 8, 63, 496])        # the count chain, indexed from 1
         self.assertEqual(u[1:7], [1, 8, 63, 496, 3905, 30744])
-        rows = maximiser(3210)
-        self.assertEqual(sum(p * uu for p, uu in rows), 3210)
-        self.assertEqual(rows[0][0], 6); self.assertTrue(all(p <= 7 for p, _ in rows))
+        rows = maximiser(3210)                                          # a list of steps: place, scale, digit, before, after, used, left
+        self.assertEqual(sum(r['digit'] * r['scale'] for r in rows), 3210)
+        self.assertEqual(rows[0]['digit'], 6); self.assertTrue(all(r['digit'] <= 7 for r in rows))
+        self.assertEqual(rows[-1]['after'], 0)
 
     def test_the_pell_chain_runs(self):
         res = chains(4)
