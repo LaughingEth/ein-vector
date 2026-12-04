@@ -1,0 +1,77 @@
+{
+ "schema": "bin:mirrors-table/v1",
+ "made": "2026-12-04T14:40:19Z",
+ "the_artifact": "the bookstrap set (the unfurlable + the box trilogy + the bookstrap)",
+ "names": [
+  {
+   "kind": "onion",
+   "address": "juwle7uplz3sxetspyjijgq3artizimbcfdfotwwbx77kzzstjqpw5ad.onion:8080",
+   "state": "publishing \u2014 descriptors upload, rendezvous still verifying",
+   "mirror": 1
+  },
+  {
+   "kind": "onion",
+   "address": "(mirror-2: to be struck with the table)",
+   "state": "pending",
+   "mirror": 2
+  },
+  {
+   "kind": "onion",
+   "address": "(mirror-3: to be struck with the table)",
+   "state": "pending",
+   "mirror": 3
+  },
+  {
+   "kind": "ipfs",
+   "cid": "QmZVei4maMj1QotYznYkhPKRJ1qJ7J3TtNeJVzBSWCCmeu",
+   "content": "bookstrap.html",
+   "state": "verified (gateway 200, external)"
+  },
+  {
+   "kind": "ipfs",
+   "cid": "QmSeAgz1eA7Dcc25isF1JEW9woPVjwfhaiJavtcvG1oU6N",
+   "content": "unfurlable.html",
+   "state": "verified"
+  },
+  {
+   "kind": "ipfs",
+   "cid": "QmTs4qVD6u7c7ujxgX5xdq9JkKa17nsNZwCw8RSn3CaAkc",
+   "content": "onebox.html",
+   "state": "verified"
+  },
+  {
+   "kind": "ipfs",
+   "cid": "QmcQ8vdKuMfigQ51vhNZ2zrCtQehuvmr9d6PTYa95qim1Q",
+   "content": "twobox.html",
+   "state": "verified"
+  },
+  {
+   "kind": "ipfs",
+   "cid": "Qmd8DSUsLn6QrbNa8DXv8SbWdEkyrVHJXRM86EtapVzs6d",
+   "content": "threebox.html",
+   "state": "verified"
+  },
+  {
+   "kind": "clean-door",
+   "url": "https://pds.laughingethereum.com/bookstrap",
+   "state": "verified (external 200)"
+  },
+  {
+   "kind": "clean-door",
+   "url": "https://pds.laughingethereum.com/onebox",
+   "state": "verified"
+  },
+  {
+   "kind": "clean-door",
+   "url": "https://pds.laughingethereum.com/unfurlable",
+   "state": "verified"
+  },
+  {
+   "kind": "repo",
+   "url": "https://github.com/LaughingEth/ein-vector",
+   "commit": "7950c4d",
+   "state": "verified (fresh-clone green)"
+  }
+ ],
+ "the_law": "kill any wall, the names remain: the CID survives the domain; the domain survives the CID; the repo survives both; the onions join when their rendezvous trues"
+}
