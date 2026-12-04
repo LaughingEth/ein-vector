@@ -6,7 +6,10 @@ Laws (proved in Lean for the local halves; the count theorem proved in prose, ch
   lazy  — no digit reaches 8 (on every version a: no digit reaches a);
   count — admissible words on k places are exactly the eintiles below t_{k+1}, and number t_{k+1}.
 """
-from .chains import chains, ta
+try:
+    from .chains import chains, ta        # inside the pell_orbit package
+except ImportError:                       # flat checkout (this repo)
+    from chains import chains, ta
 
 
 def step_down(N, u):
