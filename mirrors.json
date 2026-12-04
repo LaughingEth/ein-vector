@@ -1,31 +1,31 @@
 {
  "schema": "bin:mirrors-table/v1",
- "made": "2026-12-04T14:40:19Z",
- "the_artifact": "the bookstrap set (the unfurlable + the box trilogy + the bookstrap)",
+ "made": "2026-12-04T17:36:08Z",
+ "the_artifact": "the bookstrap set",
  "names": [
   {
    "kind": "onion",
-   "address": "juwle7uplz3sxetspyjijgq3artizimbcfdfotwwbx77kzzstjqpw5ad.onion:8080",
-   "state": "publishing \u2014 descriptors upload, rendezvous still verifying",
+   "address": "khohyu62tbdm5dhejxkau3vlj4l3woofora7ih7u5irmo72spu74qyad.onion:8080",
+   "state": "VERIFIED 200 (bookstrap.html served)",
    "mirror": 1
   },
   {
    "kind": "onion",
-   "address": "(mirror-2: to be struck with the table)",
-   "state": "pending",
+   "address": "5pjldj3ej2ghqsxjqqverzpb4pt5ipic7poxdxjqyengqwfkkzreoyad.onion:8080",
+   "state": "VERIFIED 200",
    "mirror": 2
   },
   {
    "kind": "onion",
-   "address": "(mirror-3: to be struck with the table)",
-   "state": "pending",
+   "address": "y75elk4moi56ciiti6xkfqpdbgktb6p6lf22hxqp5ievsvxqjdahbcid.onion:8080",
+   "state": "VERIFIED 200",
    "mirror": 3
   },
   {
-   "kind": "ipfs",
-   "cid": "QmZVei4maMj1QotYznYkhPKRJ1qJ7J3TtNeJVzBSWCCmeu",
-   "content": "bookstrap.html",
-   "state": "verified (gateway 200, external)"
+   "kind": "onion",
+   "address": "hyx665dkqe7p57jxhje7dlvrgr6fihyfsuor3xtl3zpnwxqayf6kcfad.onion:3131",
+   "state": "VERIFIED 302 -> /siwe/ (the family sign-in)",
+   "mirror": "chat"
   },
   {
    "kind": "ipfs",
@@ -58,20 +58,20 @@
   },
   {
    "kind": "clean-door",
-   "url": "https://pds.laughingethereum.com/onebox",
+   "url": "https://pds.laughingethereum.com/mirrors",
    "state": "verified"
   },
   {
    "kind": "clean-door",
-   "url": "https://pds.laughingethereum.com/unfurlable",
+   "url": "https://pds.laughingethereum.com/entropy.pdf",
    "state": "verified"
   },
   {
    "kind": "repo",
    "url": "https://github.com/LaughingEth/ein-vector",
-   "commit": "7950c4d",
-   "state": "verified (fresh-clone green)"
+   "commit": "HEAD",
+   "state": "fresh-clone green"
   }
  ],
- "the_law": "kill any wall, the names remain: the CID survives the domain; the domain survives the CID; the repo survives both; the onions join when their rendezvous trues"
+ "the_law": "kill any wall, the names remain: the CID survives the domain; the domain survives the CID; the repo survives both; three onions now carry the same book"
 }
