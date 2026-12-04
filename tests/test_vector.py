@@ -6,8 +6,8 @@ from greedy import maximiser
 class Vector(unittest.TestCase):
     def test_the_chain_and_the_fill(self):
         res = chains(6)
-        u = next(l for l in res if l[:4] == [1, 8, 63, 496])          # the count chain
-        self.assertEqual(u[:6], [1, 8, 63, 496, 3905, 30744])
+        u = next(l for l in res if l[1:5] == [1, 8, 63, 496])        # the count chain, indexed from 1
+        self.assertEqual(u[1:7], [1, 8, 63, 496, 3905, 30744])
         rows = maximiser(3210)
         self.assertEqual(sum(p * uu for p, uu in rows), 3210)
         self.assertEqual(rows[0][0], 6); self.assertTrue(all(p <= 7 for p, _ in rows))
