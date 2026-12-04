@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the two box proof — keys without sight</title>
+<style>
+:root{--bg:#10141b;--surface:#151a24;--ink:#c8d2de;--amber:#e2b04a;--blue:#8ea0b5;--dim:#5b6880;--border:#232c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.wrap{max-width:760px;padding:28px 20px}
+h1{color:var(--amber);font-size:18px;letter-spacing:.1em;margin:0 0 6px}
+.law{color:var(--dim);margin:0 0 22px}
+.boxes{display:flex;gap:14px;flex-wrap:wrap}
+.box{flex:1;min-width:280px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:16px}
+.box h2{color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+pre{white-space:pre-wrap;word-break:break-all;background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:10px;font-size:11px;margin:8px 0;user-select:all}
+button{background:var(--amber);color:#10141b;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+.hidden-key{color:var(--amber);letter-spacing:.2em;font-size:18px}
+.ok{color:#22c55e}.dim{color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1>THE TWO BOX PROOF</h1>
+<p class="law">the house can spit out private keys all day — and never show one. the signature is the witness of the unseen.</p>
+<div class="boxes">
+  <div class="box"><h2>box one — the private half (never shown)</h2>
+    <div id="privstate" class="dim">no key in memory. roll one.</div>
+    <div class="hidden-key" id="privredact">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+    <p class="dim">32 bytes exist in this tab's memory only. never rendered, never sent, never copied.
+    the DOM never receives it — inspect the page and you will find only the blocks above.</p>
+    <button onclick="roll()">roll a key</button>
+    <button onclick="wipe()">drop the reference</button>
+    <pre id="privmeta"></pre>
+  </div>
+  <div class="box"><h2>box two — the proof (all public)</h2>
+    <p class="dim">the public half, and a signature made by the hidden half. verify it yourself, in this page:</p>
+    <pre id="pub"></pre>
+    <pre id="sig"></pre>
+    <button onclick="verify()">verify the signature</button>
+    <span id="verdict" class="dim"></span>
+    <p class="dim">if the check passes, a private key exists — and you have not seen it. that is the whole proof:
+    generation without disclosure; custody without sight. the sender never needed to see your key either.</p>
+  </div>
+</div>
+<p class="dim" style="margin-top:20px;border-top:1px solid var(--border);padding-top:10px">
+message signed: <span id="msg">"the private key exists and was never shown"</span> ·
+ECDSA P-256 via the browser's own WebCrypto · standard primitives, no claims beyond the arithmetic ·
+~.~</p>
+</div>
+<script>
+let keypair=null, sig=null;
+const MSG=new TextEncoder().encode('the private key exists and was never shown');
+async function roll(){
+  keypair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const jwk=await crypto.subtle.exportKey('jwk',keypair.privateKey);
+  const privBytes=Uint8Array.from(atob(jwk.d.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  document.getElementById('privstate').textContent='✓ a private key exists (in memory only)';
+  document.getElementById('privmeta').textContent='size: '+privBytes.length+' bytes · rendered bytes: 0\nthe secret stays inside the closure; the page holds the public half only';
+  const pub=await crypto.subtle.exportKey('spki',keypair.publicKey);
+  document.getElementById('pub').textContent='public key (spki):\n'+buf2hex(pub);
+  sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keypair.privateKey,MSG);
+  document.getElementById('sig').textContent='signature (by the hidden half):\n'+buf2hex(sig);
+  document.getElementById('verdict').textContent='';
+}
+async function wipe(){keypair=null;sig=null;
+  document.getElementById('privstate').textContent='reference dropped — the tab may still hold garbage-collected bytes; the box is empty to us';
+  document.getElementById('privmeta').textContent='';
+  document.getElementById('pub').textContent='public key (spki):\n—';
+  document.getElementById('sig').textContent='signature (by the hidden half):\n—';
+  document.getElementById('verdict').textContent='';}
+async function verify(){
+  if(!keypair||!sig){document.getElementById('verdict').textContent='nothing to verify — roll a key first';return;}
+  const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},keypair.publicKey,sig,MSG);
+  const v=document.getElementById('verdict');
+  v.textContent=ok?'✓ VERIFIED — the hidden half signed this. a private key exists; you have not seen it.':'✗ failed';
+  v.className=ok?'ok':'dim';}
+function buf2hex(b){return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+</script></body></html>

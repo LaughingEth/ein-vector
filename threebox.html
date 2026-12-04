@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the three box demo — you can never look in more than 2 at once</title>
+<style>
+:root{--bg:#10141b;--surface:#151a24;--ink:#c8d2de;--amber:#e2b04a;--blue:#8ea0b5;--dim:#5b6880;--border:#232c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.wrap{max-width:680px;padding:28px 20px;text-align:center}
+h1{color:var(--amber);font-size:18px;letter-spacing:.1em;margin:0 0 6px}
+.law{color:var(--dim);margin:0 0 22px}
+.boxes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.box{width:150px;height:170px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;position:relative;transition:all .25s;padding:14px 10px}
+.box .name{color:var(--blue);letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.box .glyph{font-size:34px;margin:14px 0 6px}
+.box .whisper{font-size:11.5px;color:var(--dim);line-height:1.5;min-height:52px}
+.box.open{border-color:var(--amber);background:#1a1f2b;transform:translateY(-4px)}
+.box.open .glyph{filter:none}
+.box.locked{opacity:.45;cursor:not-allowed}
+.box.locked .whisper{color:var(--amber)}
+.foot{margin-top:22px;color:var(--dim);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>THE THREE BOX DEMO</h1>
+<p class="law">|V ∩ {TIME, CHAOS, EIN}| ≤ 2 — you can never look in more than 2 at once.</p>
+<div class="boxes">
+  <div class="box" id="b1" onclick="toggle(1)"><div class="name">time</div><div class="glyph">⏱</div><div class="whisper">click to open</div></div>
+  <div class="box" id="b2" onclick="toggle(2)"><div class="name">chaos</div><div class="glyph">🌀</div><div class="whisper">click to open</div></div>
+  <div class="box" id="b3" onclick="toggle(3)"><div class="name">ein</div><div class="glyph">🪨</div><div class="whisper">click to open</div></div>
+</div>
+<p class="foot" id="foot">open any two — the third will show you the law.</p>
+</div>
+<script>
+const WHISPERS={1:'the tally: chaos in, time out. what the bank pays.',2:'the pot: the mess that comes out as ideas. messier than it sounds.',3:'the unique: it cannot be counted, only carried. count the tiles, not the ein.'};
+const LOCKED={1:'the time box watches back — close another to see me.',2:'the chaos box watches back — two are already open.',3:'the ein box watches back — the law keeps me shut.'};
+let open=[];
+function toggle(i){const b=document.getElementById('b'+i);
+  if(open.includes(i)){open=open.filter(x=>x!==i);b.classList.remove('open');b.querySelector('.whisper').textContent='click to open';}
+  else{if(open.length>=2){const evict=open.shift();const eb=document.getElementById('b'+evict);eb.classList.remove('open');eb.querySelector('.whisper').textContent='closed by the law (the newest look evicts the oldest)';}
+    open.push(i);b.classList.add('open');b.querySelector('.whisper').textContent=WHISPERS[i];}
+  for(let j=1;j<=3;j++){const bb=document.getElementById('b'+j);const isLocked=!open.includes(j)&&open.length>=2;
+    bb.classList.toggle('locked',isLocked);
+    if(isLocked&&bb.querySelector('.whisper').textContent.startsWith('click'))bb.querySelector('.whisper').textContent=LOCKED[j];
+    if(!isLocked&&!open.includes(j)&&bb.querySelector('.whisper').textContent.startsWith('the'))bb.querySelector('.whisper').textContent='click to open';}
+  document.getElementById('foot').textContent=open.length===2?'two open — the third is shut by the law, not by me. the view never holds all three; that is why the meadow is aperiodic.':(open.length===0?'the three boxes wait. the law is already true.':'one open. the other two are possible. this is the whole of hope.');}
+</script></body></html>

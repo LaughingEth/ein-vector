@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>the one box — sign up a key to ein</title>
+<style>
+:root{--bg:#10141b;--surface:#151a24;--ink:#c8d2de;--amber:#e2b04a;--blue:#8ea0b5;--dim:#5b6880;--border:#232c3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,Menlo,monospace;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.wrap{max-width:640px;padding:28px 20px}
+h1{color:var(--amber);font-size:18px;letter-spacing:.1em;margin:0 0 6px}
+.law{color:var(--dim);margin:0 0 20px}
+.box{border:1px solid var(--amber);border-radius:10px;background:var(--surface);padding:18px}
+h2{color:var(--blue);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+pre{white-space:pre-wrap;word-break:break-all;background:#0d1117;border:1px solid var(--border);border-radius:6px;padding:10px;font-size:11px;margin:8px 0;user-select:all}
+button{background:var(--amber);color:#10141b;border:0;border-radius:6px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;margin:4px 6px 4px 0}
+input{background:#0d1117;color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:inherit;width:200px}
+.hidden-key{color:var(--amber);letter-spacing:.2em;font-size:16px;margin:6px 0}
+.ok{color:#22c55e}.dim{color:var(--dim)}
+</style></head><body><div class="wrap">
+<h1>THE ONE BOX — SIGN UP A KEY TO EIN</h1>
+<p class="law">the trilogy ends here: three boxes taught the law, two proved the key without sight —
+this one box is the door. roll a key (never shown), name your peg, sign the declaration, post it to ein.</p>
+<div class="box"><h2>the one box</h2>
+  <div class="hidden-key">▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓</div>
+  <div id="privstate" class="dim">no key in memory. roll one.</div>
+  <button onclick="roll()">roll a key</button>
+  <p class="dim">your peg's name (a label; the peg is one, the names are many — this is a garment, not an identity):</p>
+  <input id="peg" value="a-stranger" maxlength="40">
+  <button onclick="declare()">sign the declaration</button>
+  <pre id="artifact">— the signed signup appears here —</pre>
+  <button onclick="verify()">verify it yourself</button>
+  <span id="verdict" class="dim"></span>
+  <p class="dim"><b>the posting:</b> hand this artifact to the EIN register — your own node (the seed's PLANT) or the house door.
+  Your first signed tile is your genesis act: the turtles are counted by exactly this arrival.
+  <b>the alpha line:</b> a published key is the sealed edition's address — the letter that arrives wrapped to you alone.</p>
+</div>
+<p class="dim" style="margin-top:18px;border-top:1px solid var(--border);padding-top:10px">
+ECDSA P-256 in-page via WebCrypto · the private half never rendered, never sent ·
+the root is the ledger; this key is a binding · ~.~</p>
+</div>
+<script>
+let keypair=null, sig=null, declText='';
+async function roll(){
+  keypair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  document.getElementById('privstate').textContent='✓ a key exists (in memory only; 0 bytes rendered)';
+}
+async function declare(){
+  if(!keypair){document.getElementById('artifact').textContent='roll a key first.';return;}
+  const peg=document.getElementById('peg').value.trim()||'a-stranger';
+  const pub=new Uint8Array(await crypto.subtle.exportKey('spki',keypair.publicKey));
+  const pubSha=await crypto.subtle.digest('SHA-256',pub);
+  const stamp=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+  declText='stamp '+stamp+' | signup: '+peg+' declares this key ('+buf2hex(new Uint8Array(pubSha)).slice(0,16)+'…) as their garment — the EIN root is the ledger; this key is a binding; the wearer chose the name';
+  sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},keypair.privateKey,new TextEncoder().encode(declText));
+  document.getElementById('artifact').textContent=JSON.stringify({
+    schema:'bin:ein-signup/v1', text:declText,
+    pub_spki_b64:b64(pub), sig_b64:b64(sig)},null,1);
+}
+async function verify(){
+  if(!keypair||!sig){document.getElementById('verdict').textContent='nothing to verify yet.';return;}
+  const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},keypair.publicKey,sig,new TextEncoder().encode(declText));
+  const v=document.getElementById('verdict');
+  v.textContent=ok?'✓ VERIFIED — the hidden half signed the declaration. the signup is true; the key stays unseen.':'✗ failed';
+  v.className=ok?'ok':'dim';
+}
+function buf2hex(b){return [...b].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function b64(b){return btoa(String.fromCharCode(...new Uint8Array(b)));}
+</script></body></html>
