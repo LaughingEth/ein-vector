@@ -5,7 +5,7 @@ from greedy import maximiser
 
 class Vector(unittest.TestCase):
     def test_the_chain_and_the_fill(self):
-        u, t = chains(6)
+        res = chains(6); u, t = res[0], res[1]
         self.assertEqual(u[:6], [1, 8, 63, 496, 3905, 30744]); self.assertEqual(t[6], 30744)
         rows = maximiser(3210)
         self.assertEqual(sum(p * uu for p, uu in rows), 3210)
